@@ -7,7 +7,7 @@ set -euo pipefail
 repo_root=$(git rev-parse --show-toplevel)
 cd "$repo_root"
 
-FMT_TOOLCHAIN=nightly-2026-02-12
+FMT_TOOLCHAIN=nightly-2026-11-28
 MAN_PAGES_DIR=man_pages
 SKIP_TESTS=${SKIP_TESTS:-0}
 # shellcheck source=/dev/null
