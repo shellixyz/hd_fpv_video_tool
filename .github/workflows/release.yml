@@ -1,0 +1,70 @@
+name: Release
+# Builds the AppImage for a pushed version tag and attaches it to the tag's GitHub release, creating
+# the release from the tag's RELEASE_NOTES.md section when it does not exist yet. The asset name is
+# the one `cargo binstall` looks for (see `[package.metadata.binstall]` in Cargo.toml).
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  appimage:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag matches the Cargo.toml version
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n 1)
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::tag $TAG does not match Cargo.toml version $version"
+            exit 1
+          fi
+
+      # An existing release keeps its notes; a new one takes the tag's RELEASE_NOTES.md section.
+      - name: Prepare the release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "Release $TAG exists, its notes are kept"
+            exit 0
+          fi
+          awk -v heading="# $TAG" '
+            $0 == heading { found = 1; next }
+            found && /^# / { exit }
+            found { print }
+          ' RELEASE_NOTES.md > "$RUNNER_TEMP/release_notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/release_notes.md"; then
+            echo "::error::RELEASE_NOTES.md has no section for $TAG"
+            exit 1
+          fi
+
+      - name: Build the build image
+        run: docker build -t hd_fpv_video_tool_build .
+
+      # Without FUSE in the container, the downloaded appimagetool AppImage extracts itself and runs.
+      - name: Build the AppImage
+        run: |
+          docker run --rm -e APPIMAGE_EXTRACT_AND_RUN=1 \
+            -v "$PWD:/hd_fpv_video_tool" hd_fpv_video_tool_build
+          cp hd_fpv_video_tool.AppImage "hd_fpv_video_tool_x86_64_${TAG}.AppImage"
+
+      - name: Smoke test the AppImage
+        run: APPIMAGE_EXTRACT_AND_RUN=1 "./hd_fpv_video_tool_x86_64_${TAG}.AppImage" --version
+
+      - name: Attach the AppImage to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          asset="hd_fpv_video_tool_x86_64_${TAG}.AppImage"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "$asset" --clobber
+          else
+            gh release create "$TAG" "$asset" --title "$TAG" \
+              --notes-file "$RUNNER_TEMP/release_notes.md" --verify-tag
+          fi
