@@ -126,6 +126,12 @@ The easiest way is to use the AppImage provided in the [latest release](https://
 
 Note that the generated AppImage files have only been tested on Fedora and Ubuntu and that on some distros like Ubuntu you may still need to install `libfuse` v2 for it to work without using the `--appimage-extract` option. To install `libfuse` on Debian and derivatives like Ubuntu use this command: `sudo apt-get install -y libfuse2`.
 
+### With cargo-binstall
+
+If you have [cargo-binstall](https://github.com/cargo-bins/cargo-binstall), this command installs the AppImage from the latest release as `~/.cargo/bin/hd_fpv_video_tool` on x86_64 Linux. On other platforms it builds from source, which needs the build dependencies below. The same `libfuse` v2 note applies.
+
+`cargo binstall --git https://github.com/shellixyz/hd_fpv_video_tool hd_fpv_video_tool`
+
 ### Building from source
 
 #### Build dependencies

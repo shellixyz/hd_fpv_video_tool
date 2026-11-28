@@ -13,6 +13,11 @@ readme = "README.md"
 exclude = ["*.webm", "*.osd", "*.mp4", "*.bin"]
 publish = false
 
+# `cargo binstall` installs the release AppImage on x86_64 Linux and builds from source elsewhere.
+[package.metadata.binstall.overrides.x86_64-unknown-linux-gnu]
+pkg-url = "{ repo }/releases/download/v{ version }/{ name }_x86_64_v{ version }.AppImage"
+pkg-fmt = "bin"
+
 [workspace]
 members = ["appimage_builder", "appimage_builder/runner"]
 
