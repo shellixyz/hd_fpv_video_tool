@@ -10,6 +10,16 @@ Issues and specs for this repo live as markdown files in `.scratch/`.
 - Triage state is recorded as a `Status:` line near the top of each issue file (see `triage-labels.md` for the role strings)
 - Comments and conversation history append to the bottom of the file under a `## Comments` heading
 
+## Fold new work into an open ticket
+
+Work found along the way (a gap, a bug out of scope, a follow-up) is recorded unasked, but **folded into an open ticket** where it fits
+logically: the same area, the same files, or the same question. Add it to that ticket, as a section with a checkbox or under its
+`## Comments`, with the date and the ticket it came from, and say in the handoff note where it went. Open a new ticket only when no open
+ticket fits.
+
+A ticket is split during implementation, not before: when it would take one session past about 30% of the context window, finish a slice,
+move the rest to a new ticket, and say so in both (2026-11-17).
+
 ## When a skill says "publish to the issue tracker"
 
 Create a new file under `.scratch/<feature-slug>/` (creating the directory if needed).
