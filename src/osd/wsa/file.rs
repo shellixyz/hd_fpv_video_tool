@@ -163,14 +163,10 @@ impl GenericReader for Reader {
 			_ => return Err(ReadError::unexpected_eof(self.file.path())),
 		};
 		let mut tile_indices = Vec::with_capacity(tile_indices::COUNT);
-		let (x_range, y_range) = (0..DIMENSIONS.width as usize, 0..DIMENSIONS.height as usize);
 		for x in 0..tile_indices::DIMENSIONS.width as usize {
 			for y in 0..tile_indices::DIMENSIONS.height as usize {
-				if x_range.contains(&x) && y_range.contains(&y) {
-					tile_indices.push(frame_raw.tile_indices[y][x]);
-				} else {
-					tile_indices.push(0);
-				}
+				let tile_index = frame_raw.tile_indices.get(y).and_then(|row| row.get(x));
+				tile_indices.push(tile_index.copied().unwrap_or(0));
 			}
 		}
 		Ok(Some(Frame::new(

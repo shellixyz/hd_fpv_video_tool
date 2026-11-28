@@ -7,7 +7,6 @@ license = "GPL-2.0-only"
 authors = ["Michel Pastor <shellixyz@gmail.com>"]
 rust-version = "1.88"
 repository = "https://github.com/shellixyz/hd_fpv_video_tool"
-homepage = "https://github.com/shellixyz/hd_fpv_video_tool"
 keywords = ["dji", "fpv", "video", "osd"]
 categories = ["command-line-utilities", "encoding", "multimedia"]
 readme = "README.md"

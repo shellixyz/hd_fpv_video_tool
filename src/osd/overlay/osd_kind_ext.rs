@@ -84,16 +84,16 @@ impl osd::Kind {
 			.collect::<Vec<_>>();
 
 		let (tile_kind, width_diff, height_diff, _) = match downscaling_tile_kinds_data.len() {
-			// all kinds would need to be upscaled, chose the kind for which the tiles would need to be upscaled the
-			// least
+			// all kinds would need to be upscaled, chose the kind for which the tiles would need to
+			// be upscaled the least
 			0 => tile_kinds_data
 				.iter()
 				.min_by_key(|(_, _, _, min_diff)| *min_diff)
 				.unwrap(),
 			// exactly one kind match for which the tiles would need to be downscaled
 			1 => downscaling_tile_kinds_data.first().unwrap(),
-			// more than one kind match for which the tiles would need to be downscaled, chose the kind with the least
-			// downscaling
+			// more than one kind match for which the tiles would need to be downscaled, chose the
+			// kind with the least downscaling
 			_ => downscaling_tile_kinds_data
 				.iter()
 				.min_by_key(|(_, _, _, min_diff)| *min_diff)

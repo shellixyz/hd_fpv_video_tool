@@ -436,8 +436,8 @@ fn best_settings_for_requested_scaling(
 	Ok(match *scaling {
 		Scaling::No { target_resolution } => {
 			match target_resolution {
-				// no scaling requested but target resolution provided: use the tile kind best matching the target
-				// resolution
+				// no scaling requested but target resolution provided: use the tile kind best
+				// matching the target resolution
 				Some(target_resolution) => {
 					let tile_kind = osd_kind
 						.best_kind_of_tiles_to_use_without_scaling(target_resolution.dimensions())

@@ -449,7 +449,8 @@ pub struct VideoFramesRelIndexIter<'a> {
 	prev_index: u32,
 	video_frame_index: u32,
 	index_shift: i32,
-	// used when the iterator is split to know that this is the last iterator so the one responsible for the eof action
+	// used when the iterator is split to know that this is the last iterator so the one responsible
+	// for the eof action
 	end_iter: bool,
 	eof_action: EndOfFramesAction,
 	last_video_frame: Option<u32>,
@@ -582,7 +583,8 @@ pub struct ParallelVideoFramesRelIndexIter<'a> {
 	prev_index: u32,
 	video_frame_index: u32,
 	index_shift: i32,
-	// used when the iterator is split to know that this is the last iterator so the one responsible for the eof action
+	// used when the iterator is split to know that this is the last iterator so the one responsible
+	// for the eof action
 	end_iter: bool,
 	eof_action: EndOfFramesAction,
 	last_video_frame: Option<u32>,
