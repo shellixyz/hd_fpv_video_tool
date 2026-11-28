@@ -12,7 +12,8 @@ relative to the repository root.
 3. **Implement** test-first with the `tdd` skill at the agreed seams, one slice at a time. Add
    focused regression coverage for defects and use temporary directories or other isolated
    filesystem fixtures for filesystem behavior.
-4. **Quick check** with the cheap checks the pre-commit hook runs: `cargo +nightly fmt --all`,
+4. **Quick check** with the cheap checks the pre-commit hook runs:
+   `cargo +nightly-2026-11-28 fmt --all` (the toolchain pinned in `.githooks/config`),
    `cargo clippy --workspace --no-deps --all-targets --all-features -- -D warnings`, and
    `cargo test --workspace --all-features`, so the review spends nothing on what tooling
    catches. Nothing slower here: the review usually changes the code, and a full check run
